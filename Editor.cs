@@ -11,7 +11,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("TheMisPrintSaveEditor")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 internal sealed class Book
 {
@@ -118,7 +118,9 @@ internal sealed class Editor : Form
     static readonly string Saves = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
         @"AppData\LocalLow\NaltGames\The Misprint");
-    readonly TextBox path = new TextBox { ReadOnly = true, Bounds = new Rectangle(22,22,361,28) };
+    readonly TextBox path = new TextBox { ReadOnly = true, Bounds = new Rectangle(22,22,281,28) };
+    readonly Button reload = new Button { Text = "Reload", Enabled = false,
+        Bounds = new Rectangle(360,20,78,29), AccessibleDescription = "Reload selected save (F5)" };
     readonly Label info = new Label { Text = "Select a save file", TextAlign = ContentAlignment.MiddleCenter,
         Bounds = new Rectangle(10,59,440,57), Font = new Font("Segoe UI",16,FontStyle.Bold) };
     readonly Button move = new Button { Text = "Move misprint to page 1", Enabled = false,
@@ -154,8 +156,16 @@ internal sealed class Editor : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        var browse = new Button { Text = "...", Bounds = new Rectangle(390,20,48,29), AccessibleName="Browse" };
-        Controls.AddRange(new Control[]{path,browse,info,move});
+        var browse = new Button { Text = "...", Bounds = new Rectangle(310,20,43,29), AccessibleName="Browse" };
+        Controls.AddRange(new Control[]{path,browse,reload,info,move});
+        reload.Click += delegate { ReadSave(path.Text); };
+        KeyPreview = true;
+        KeyDown += delegate(object sender, KeyEventArgs e) {
+            if (e.KeyData == Keys.F5 && reload.Enabled) {
+                e.SuppressKeyPress = true;
+                reload.PerformClick();
+            }
+        };
         browse.Click += delegate {
             using (var dlg = new OpenFileDialog { InitialDirectory = Saves, Filter="Game save (*.json)|*.json" })
                 if (dlg.ShowDialog(this)==DialogResult.OK) ReadSave(dlg.FileName);
@@ -188,6 +198,7 @@ internal sealed class Editor : Form
         move.Enabled = false;
         current = null;
         path.Text = file;
+        reload.Enabled = true;
         path.SelectionStart = file.Length;
         path.ScrollToCaret();
         info.Text = "Select a save file";

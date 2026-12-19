@@ -8,8 +8,9 @@
 
 1. Close the game and run `TheMisPrintSaveEditor.exe`. Use the Steam installation you trust. The editor loads the game's local `Egg.Core.dll` for its save codec. If Steam discovery fails, select `The Misprint.exe` in the game folder.
 2. The editor opens the only matching save under `%USERPROFILE%\AppData\LocalLow\NaltGames\The Misprint` or lets you pick a JSON file with **…**.
-3. Read the page number and the misprinted word. Clicking **Move misprint to page 1** immediately saves the change and creates a timestamped `.bak` beside the original.
-4. Open page 1 in the game. The editor prefers the second word and skips crossed-out positions. It leaves the current reading position alone.
+3. After starting a new book, click **Reload** or press **F5** to read the same file again. This works while the game is running and does not write to the save.
+4. Close the game before editing. Clicking **Move misprint to page 1** immediately saves the change and creates a timestamped `.bak` beside the original.
+5. Open page 1 in the game. The editor prefers the second word and skips crossed-out positions. It leaves the current reading position alone.
 
 The editor changes only the digits of `oddIndex` in the decoded JSON. It preserves the word, counters and other fields. It does not reset past strikes or unlock achievements. It refuses to overwrite a file that changed since loading. The button is disabled for a solved book, a misprint already on page 1, an unavailable first page or an unsupported save version.
 
@@ -23,4 +24,4 @@ Run `build.cmd` in the repository folder. It uses the .NET Framework C# compiler
 
 ## По-русски
 
-Закройте игру и запустите редактор. Он покажет страницу и слово с опечаткой. Кнопка **Move misprint to page 1** сразу переносит опечатку на первую страницу и создаёт резервную копию рядом с сохранением. Текущая страница и счётчик зачёркиваний остаются прежними. Для отката закройте игру и замените исходный JSON его копией из файла `.bak`.
+Закройте игру и запустите редактор. Он покажет страницу и слово с опечаткой. После начала новой книги нажмите **Reload** или **F5**. Редактор перечитает тот же файл, даже если игра запущена. Перед переносом закройте игру. Кнопка **Move misprint to page 1** сразу переносит опечатку на первую страницу и создаёт резервную копию рядом с сохранением. Текущая страница и счётчик зачёркиваний остаются прежними. Для отката закройте игру и замените исходный JSON его копией из файла `.bak`.
