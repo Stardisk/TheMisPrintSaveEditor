@@ -4,6 +4,8 @@
 
 [Download the Windows EXE](https://github.com/Stardisk/TheMisPrintSaveEditor/releases/latest/download/TheMisPrintSaveEditor.exe)
 
+Licensed under the [MIT License](LICENSE). Copyright (c) 2026 Stardisk.
+
 ## Use
 
 1. Close the game and run `TheMisPrintSaveEditor.exe`. Use the Steam installation you trust. The editor loads the game's local `Egg.Core.dll` for its save codec. If Steam discovery fails, select `The Misprint.exe` in the game folder.
