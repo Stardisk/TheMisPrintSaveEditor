@@ -1,0 +1,6 @@
+*.exe
+*.dll
+*.json
+*.bak
+*.tmp
+*.pdb
